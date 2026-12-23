@@ -4,3 +4,9 @@ export interface studentget{
     email:string,
     age:number,
 }
+
+export interface studentpost{
+    name:string,
+    email:string,
+    age:number
+}

@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { studentget } from '../model/student';
+import { studentget, studentpost } from '../model/student';
 
 @Injectable({
   providedIn: 'root',
@@ -14,6 +14,10 @@ export class Service
 
   getallstd():Observable<studentget[]>{
     return this.http.get<studentget[]>(this.Url)
+  }
+
+  poststd(student:studentpost):Observable<any>{
+    return this.http.post(this.Url,student,{responseType:"text"});
   }
 
 }
