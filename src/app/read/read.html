@@ -1,1 +1,27 @@
-<p>read works!</p>
+
+<table>
+    <thead>
+        <th>ID</th>
+        <th>NAME</th>
+        <th>EMAIL</th>
+        <th>AGE</th>
+        <th>Action</th>
+    </thead>
+
+    <tbody>
+        @for (item of student(); track item.id) {
+            <tr>
+            <td>{{item.id}}</td>
+            <td> {{item.name}} </td>
+            <td> {{item.email}} </td>
+            <td> {{item.age}} </td>
+            <td><button (click)="upd(item.id)">Update</button></td>
+            <td><button (click)="dlt(item.id)">Delete</button></td>
+        </tr>
+    }@empty {
+        <tr>
+            <td colspan="6" align="center"> No Have Any Data </td>
+        </tr>
+    }
+    </tbody>
+</table>

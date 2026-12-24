@@ -1,8 +1,16 @@
 <p>create works!</p>
 
-<form action="" (submit)="submitdata()">
+<form action="" #studentform="ngForm" (submit)="submitdata()">
     <label for="">Name: </label>
-    <input type="text" name="name" [(ngModel)]="std.name" id="name"><br>
+    <input type="text" name="name" [(ngModel)]="std.name" id="name" required minlength="3" #name="ngModel"><br>
+    <div *ngIf="name.invalid && name.touched">
+        <small *ngIf="name.errors?.['required']">
+            Name is Required
+        </small>
+        <small *ngIf="name.errors?.['minlength']">
+            The Name are min 3 character
+        </small>
+    </div>
     <label for="">Email: </label>
     <input type="email" name="email" [(ngModel)]="std.email" id="email"><br>
     <label for="">Age: </label>
