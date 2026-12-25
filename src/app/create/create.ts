@@ -12,6 +12,7 @@ import { CommonModule } from '@angular/common';
   styleUrl: './create.css',
 })
 export class Create {
+  errors:any={};
   std:studentpost={
     name:"",
     email:"",
@@ -27,10 +28,13 @@ export class Create {
            email:"",
            age:0
         }
+        this.errors={}
         this.cdr.detectChanges();
       },
       error:(err)=>{
         console.log("Error: ",err)
+        this.errors=err.error.errors;
+        this.cdr.detectChanges();
       }
     })
   }

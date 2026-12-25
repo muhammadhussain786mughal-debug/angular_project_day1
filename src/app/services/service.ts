@@ -19,11 +19,11 @@ export class Service
   }
 
   poststd(student:studentpost):Observable<any>{
-    return this.http.post(this.Url,student,{responseType:"text"});
+    return this.http.post(this.Url,student);
   }
 
   deletestd(id:number):Observable<any>{
-    return this.http.delete(`${this.Url}/${id}`,{responseType:"text"})
+    return this.http.delete(`${this.Url}/${id}`)
   }
 
   getstdbyid(id:number):Observable<studentget>{
