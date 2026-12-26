@@ -33,7 +33,7 @@ export class Read {
         this.student.update((updstdarr)=>
           updstdarr.filter((item)=>item.id!==id)
         );
-        this.cdr.markForCheck()
+        this.cdr.detectChanges()
       },
       error:(err)=>{
         console.log("Error: ", err)

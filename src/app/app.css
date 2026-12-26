@@ -1,0 +1,134 @@
+
+* {
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.app-layout {
+  min-height: 100vh;
+  background: #080d1c;
+  color: white;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.navbar {
+  min-height: 85px;
+  padding: 12px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background: rgba(17, 27, 53, 0.95);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+  position: relative;
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  font-size: 24px;
+  background: linear-gradient(135deg, #635bff, #08bce9);
+}
+
+.brand-text h2 {
+  font-size: 19px;
+  margin: 0;
+}
+
+.brand-text span {
+  color: #8fa1c3;
+  font-size: 11px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-links a {
+  padding: 12px 17px;
+  border-radius: 10px;
+  color: #b9c6df;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: white;
+  background: linear-gradient(100deg, #635bff, #168fdf);
+  box-shadow: 0 5px 18px rgba(99,91,255,0.25);
+}
+
+.nav-links a span {
+  margin-right: 5px;
+}
+
+.nav-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #9eacc5;
+  font-size: 12px;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #35d49a;
+  box-shadow: 0 0 10px #35d49a;
+}
+
+.main-content {
+  min-height: calc(100vh - 135px);
+}
+
+.app-footer {
+  padding: 18px;
+  text-align: center;
+  color: #7585a3;
+  font-size: 12px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+@media (max-width: 650px) {
+  .navbar {
+    padding: 15px;
+    flex-wrap: wrap;
+  }
+
+  .nav-links {
+    width: 100%;
+    order: 3;
+  }
+
+  .nav-links a {
+    flex: 1;
+    text-align: center;
+    padding: 12px 8px;
+    font-size: 12px;
+  }
+
+  .nav-status {
+    font-size: 10px;
+  }
+}

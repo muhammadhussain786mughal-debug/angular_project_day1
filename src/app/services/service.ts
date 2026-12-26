@@ -18,12 +18,12 @@ export class Service
     return this.http.get<studentget[]>(this.Url)
   }
 
-  poststd(student:studentpost):Observable<any>{
-    return this.http.post(this.Url,student);
+  poststd(student:studentpost):Observable<studentpost>{
+    return this.http.post<studentpost>(this.Url,student);
   }
 
   deletestd(id:number):Observable<any>{
-    return this.http.delete(`${this.Url}/${id}`)
+    return this.http.delete(`${this.Url}/${id}`,{responseType:"text"})
   }
 
   getstdbyid(id:number):Observable<studentget>{

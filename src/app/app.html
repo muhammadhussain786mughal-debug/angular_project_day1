@@ -1,3 +1,39 @@
-<button routerLink="create_std">Create Student</button>
-<button routerLink="">Read Student</button>
-<router-outlet></router-outlet>
+
+<div class="app-layout">
+
+  <nav class="navbar">
+
+    <div class="brand">
+      <div class="brand-icon">🎓</div>
+      <div class="brand-text">
+        <h2>EduManage</h2>
+        <span>Student Portal</span>
+      </div>
+    </div>
+
+    <div class="nav-links">
+      <a routerLink="create_std" routerLinkActive="active">
+        <span>＋</span> Create Student
+      </a>
+
+      <a routerLink="" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        <span>▤</span> Read Students
+      </a>
+    </div>
+
+    <div class="nav-status">
+      <span class="status-dot"></span>
+      System Online
+    </div>
+
+  </nav>
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer class="app-footer">
+    © 2026 EduManage · Student Management System
+  </footer>
+
+</div>
